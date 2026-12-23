@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071321"><meta name="description" content="Local Weather Signals. Earlier Action.">
+  <title>Aasman Pehredaar — HyperLocal Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="weather-scene" aria-hidden="true"><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div><div class="rain" id="rain"></div><div class="lightning" id="lightning"></div></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home" aria-label="Aasman Pehredaar home"><span class="brand-mark">✦</span><span><b>AASMAN</b><small>PEHREDAAR</small></span></a>
+    <div class="place-control"><span class="pin">⌖</span><div><small>MONITORING AREA</small><strong id="location-name">Purnia, Bihar</strong></div><button id="location-toggle" class="icon-button" aria-label="Search location">⌕</button></div>
+    <div class="top-right"><span class="live-dot"></span><span class="updated" id="clock">UPDATING…</span><button class="icon-button" id="settings-button" aria-label="Settings">⚙</button></div>
+  </header>
+  <main id="home" class="wrap">
+    <section class="welcome-row"><div><p class="eyebrow">LOCAL WEATHER SIGNALS <i></i> EARLIER ACTION</p><h1>Good morning, <em>stay ahead.</em></h1><p class="subline">A clear view of what the sky may bring to your neighbourhood.</p></div><div class="date-pill" id="date-label">—</div></section>
+    <div id="error-banner" class="error-banner hidden" role="status"></div>
+    <section class="hero-grid">
+      <article class="glass hero-card">
+        <div class="hero-top"><div><span class="eyebrow muted">CURRENT CONDITIONS <span class="fresh">● LIVE FORECAST</span></span><h2 id="hero-location">Purnia, Bihar</h2></div><span class="weather-symbol" id="current-icon">☁</span></div>
+        <div class="temperature"><span id="temperature">--</span><sup>°</sup><div class="condition"><b id="condition">Loading weather</b><small>Feels like <span id="feels">--</span>°</small></div></div>
+        <div class="hero-divider"></div><div class="metrics"><div><span>HUMIDITY</span><b id="humidity">--<small>%</small></b></div><div><span>WIND</span><b id="wind">--<small> km/h</small></b></div><div><span>PRECIPITATION</span><b id="precip">--<small> mm</small></b></div></div>
+        <div class="hero-foot"><span>⌖ <b id="coords">25.78° N, 87.47° E</b></span><span id="data-source">Open-Meteo forecast</span></div>
+      </article>
+      <article class="glass risk-hero">
+        <div class="panel-heading"><div><span class="eyebrow muted">HYPERLOCAL SHIELD <span class="tiny-info" title="Forecast-based rules; not an official warning">ⓘ</span></span><h2>Severe weather outlook</h2></div><span class="estimate-tag">RULE-BASED ESTIMATE</span></div>
+        <div class="risk-main"><div class="risk-gauge" id="risk-gauge"><div><b id="risk-score">--</b><small>/ 100</small></div></div><div class="risk-summary"><span id="risk-level" class="level-badge neutral">ANALYSING</span><h3 id="risk-title">Checking forecast signals</h3><p id="risk-description">Waiting for data from the forecast provider.</p></div></div>
+        <div class="risk-window"><span class="window-icon">◷</span><div><small>OUTLOOK WINDOW</small><b>Next 6 forecast hours</b></div><span class="arrow">↗</span></div>
+        <p class="honesty-note">Forecast-based screening only. Always follow official IMD and local authority guidance.</p>
+      </article>
+    </section>
+    <section class="section-block" id="forecast"><div class="section-heading"><div><span class="eyebrow muted">NEIGHBOURHOOD SNAPSHOT</span><h2>Risk signals</h2></div><span class="section-note">Based on available forecast parameters <span class="tiny-info" title="Scores are heuristic screening indicators, not calibrated probabilities">ⓘ</span></span></div><div class="risk-grid" id="risk-cards"><div class="glass risk-card skeleton"></div><div class="glass risk-card skeleton"></div><div class="glass risk-card skeleton"></div><div class="glass risk-card skeleton"></div><div class="glass risk-card skeleton"></div></div></section>
+    <section class="section-block split-grid"><article class="glass forecast-panel"><div class="section-heading"><div><span class="eyebrow muted">SHORT RANGE</span><h2>Next 6 hours</h2></div><span class="data-chip">OPEN-METEO</span></div><div class="forecast-chart-wrap"><canvas id="forecast-chart" aria-label="Six hour temperature and precipitation forecast"></canvas></div><div class="hourly-strip" id="hourly-strip"></div></article>
+      <article class="glass why-panel"><div class="section-heading"><div><span class="eyebrow muted">THE SIGNALS BEHIND IT</span><h2>Why this outlook?</h2></div><span class="info-bubble">i</span></div><div id="why-list" class="why-list"><div class="why-item"><span class="why-icon">◌</span><div><b>Gathering forecast signals</b><small>Parameters will appear here when the forecast loads.</small></div></div></div><div class="method-note"><b>How to read this</b><p>Scores are rule-based screening indicators derived from numerical forecast values. They are not measured hazards, probabilities, or official warnings.</p></div></article></section>
+    <section class="section-block insights-grid"><article class="glass insight-panel"><span class="eyebrow muted">WEATHER INSIGHTS</span><h2>What stands out</h2><div id="insights-list" class="insights-list"><p>Insights will appear when forecast data is available.</p></div></article><article class="glass insight-panel"><span class="eyebrow muted">RECENT CHECKS</span><h2>This session</h2><div id="history-list" class="history-list"><p>Previous checks from this browser session will appear here.</p></div><small class="subtle-disclosure">These are saved forecast snapshots, not a historical observation archive.</small></article><article class="glass insight-panel"><span class="eyebrow muted">BE PREPARED</span><h2>Safety reminders</h2><div id="safety-list" class="safety-list"><p>Follow official local advice during severe weather.</p></div></article></section>
+    <section class="section-block split-grid lower-grid" id="map-section"><article class="glass map-panel"><div class="section-heading"><div><span class="eyebrow muted">YOUR AREA</span><h2>Hyper-local map</h2></div><span class="map-legend"><i></i> Estimated risk zone</span></div><div id="map"></div><div class="map-caption"><span>OpenStreetMap · Leaflet</span><span>Shading is illustrative, not radar or an official alert.</span></div></article>
+      <article class="glass alerts-panel" id="alerts"><div class="section-heading"><div><span class="eyebrow muted">COMMUNITY AWARENESS</span><h2>Live alerts</h2></div><span class="alert-count" id="alert-count">0</span></div><div id="alert-list" class="alert-list"><div class="empty-alert"><span>◌</span><b>Checking for elevated signals</b><p>Any notices here are app-generated estimates, never official warnings.</p></div></div><div class="official-link">For official warnings, check <a href="https://mausam.imd.gov.in/" target="_blank" rel="noreferrer">India Meteorological Department ↗</a></div></article></section>
+    <footer><span class="brand-mini">✦ AASMAN PEHREDAAR</span><span>SIH26077 · Disaster Management</span><span id="retrieved">Data retrieval time: —</span></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation"><a class="active" href="#home">⌂<small>Home</small></a><a href="#forecast">◷<small>Forecast</small></a><a href="#map-section">⌖<small>Map</small></a><a href="#alerts">♧<small>Alerts</small></a><button id="more-button">•••<small>More</small></button></nav>
+  <dialog id="search-dialog"><form method="dialog" class="search-box"><button class="close-dialog" aria-label="Close">×</button><span class="eyebrow muted">CHANGE LOCATION</span><h2>Where should we look?</h2><div class="search-input"><span>⌕</span><input id="location-query" placeholder="Search an Indian city or town" autocomplete="off"><button id="search-submit" type="button">Search</button></div><div class="quick-locations"><button data-lat="25.78" data-lon="87.47" data-name="Purnia, Bihar">Purnia, Bihar</button><button data-lat="24.88" data-lon="85.54" data-name="Nawada, Bihar">Nawada, Bihar</button></div><div id="search-results"></div></form></dialog>
+  <dialog id="settings-dialog"><form method="dialog" class="search-box settings-box"><button class="close-dialog" aria-label="Close">×</button><span class="eyebrow muted">PREFERENCES</span><h2>Display settings</h2><label class="toggle-row">Reduce animations <input type="checkbox" id="reduce-motion"></label><p>Animations are decorative. Weather and risk data come from Open-Meteo; estimates are not official alerts.</p><button class="done-button">Done</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script src="js/app.js"></script>
+</body></html>
